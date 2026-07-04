@@ -1,0 +1,42 @@
+{
+  "name": "densify",
+  "displayName": "Densify",
+  "description": "Collapses multiline calls onto one line and removes blank lines inside blocks. for maximum code density.",
+  "version": "0.0.4",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.60.0"
+  },
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:python",
+    "onCommand:densify.densifyDocument",
+    "onCommand:densify.densifyFolder"
+  ],
+  "categories": [
+    "Formatters"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "densify.densifyDocument",
+        "title": "Format Document",
+        "category": "Densify"
+      },
+      {
+        "command": "densify.densifyFolder",
+        "title": "Format PWD",
+        "category": "Densify"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "densify.densifyFolder",
+          "when": "explorerResourceIsFolder",
+          "group": "7_modification"
+        }
+      ]
+    }
+  }
+}
